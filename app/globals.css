@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-kanit: var(--font-kanit), sans-serif;
+
+  --color-bg-base: #0a0c10;
+  --color-bg-surface: #0e1617;
+  --color-bg-surface-2: #142020;
+  --color-border-subtle: #19322e;
+
+  /* โทนสี Mint/Cyan ไล่เฉดจาก #00ffb7 */
+  --color-mint-50: #e6fff7;
+  --color-mint-100: #b3ffe6;
+  --color-mint-200: #80ffd4;
+  --color-mint-300: #4dffc3;
+  --color-mint-400: #1affb1;
+  --color-mint-500: #00ffb7; /* สีหลักที่คุณเลือก */
+  --color-mint-600: #00cc92;
+  --color-mint-700: #00996e;
+  --color-mint-800: #006649;
+  --color-mint-900: #003325;
+
+  --color-income: #35e28a;
+  --color-expense: #ff4f6d;
+
+  --animate-fade-in: fade-in 0.4s ease-out;
+  --animate-rise: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+html,
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-mint-100);
+}
+
+body {
+  font-family: var(--font-kanit), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  border-color: var(--color-border-subtle);
+}
+
+::selection {
+  background-color: var(--color-mint-500);
+  color: #0a0c10;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-mint-800);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mint-600);
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-mint-400);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
